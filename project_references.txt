@@ -1,0 +1,10 @@
+REFERENCES
+==========
+1. PHP Manual – https://www.php.net/manual/en/
+2. Flask Documentation – https://flask.palletsprojects.com/
+3. MySQL 8.0 Reference – https://dev.mysql.com/doc/refman/8.0/en/
+4. Scikit-learn – https://scikit-learn.org/
+5. Pandas Documentation – https://pandas.pydata.org/
+6. MDN Web Docs (HTML/CSS) – https://developer.mozilla.org/
+7. Breiman, L. (2001). Random Forests. Machine Learning, 45(1), 5-32.
+8. IBM HR Attrition Dataset – https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset

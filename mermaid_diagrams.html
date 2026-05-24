@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Interactive Diagram Hub — AI HR prediction System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0B0F19;
+            --surface: rgba(15, 23, 42, 0.45);
+            --surface-hover: rgba(30, 41, 59, 0.6);
+            --surface-light: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(56, 189, 248, 0.4);
+            
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            
+            --primary: #38BDF8;
+            --primary-glow: rgba(56, 189, 248, 0.15);
+            --secondary: #34D399;
+            --secondary-glow: rgba(52, 211, 153, 0.15);
+            --accent: #A855F7;
+            --accent-glow: rgba(168, 85, 247, 0.15);
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            
+            --font-outfit: 'Outfit', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.5);
+            --glass-blur: blur(16px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(11, 15, 25, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Header Container */
+        .header-container {
+            width: 100%;
+            padding: 1.5rem 2.5rem;
+            background: rgba(11, 15, 25, 0.6);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .brand-logo i {
+            color: var(--bg-dark);
+            font-size: 1.25rem;
+        }
+
+        .brand-text h1 {
+            font-family: var(--font-outfit);
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .guide-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .guide-badge span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Main Content Workspace */
+        .workspace {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            height: calc(100vh - 75px);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 320px;
+            border-right: 1px solid var(--border);
+            background: rgba(11, 15, 25, 0.4);
+            padding: 1.5rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow-y: auto;
+            backdrop-filter: var(--glass-blur);
+        }
+
+        .sidebar-title {
+            font-family: var(--font-outfit);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            padding-left: 0.5rem;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            width: 100%;
+        }
+
+        .nav-btn {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-family: var(--font-inter);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: var(--surface-light);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active .nav-btn {
+            background: var(--surface-hover);
+            border-color: var(--border-active);
+            color: var(--primary);
+            box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.05);
+        }
+
+        .nav-btn i {
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .nav-item.active .nav-btn i {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Live Sandbox Display */
+        .sandbox {
+            flex: 1;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .glass-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            backdrop-filter: var(--glass-blur);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        /* Diagram Info Header */
+        .diagram-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .diagram-title-area h2 {
+            font-family: var(--font-outfit);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .diagram-title-area h2 i {
+            color: var(--primary);
+        }
+
+        .diagram-title-area p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .slide-mapping-badge {
+            background: var(--primary-glow);
+            border: 1px solid var(--border-active);
+            color: var(--primary);
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+        }
+
+        /* Render Box Container */
+        .render-container {
+            width: 100%;
+            background: rgba(11, 15, 25, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+            position: relative;
+            min-height: 350px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Live code editor section */
+        .code-section {
+            margin-top: 1.5rem;
+        }
+
+        .section-tab-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 15, 25, 0.4);
+            padding: 0.5rem 1rem;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            border: 1px solid var(--border);
+            border-bottom: none;
+        }
+
+        .tab-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .action-btn.primary-btn {
+            background: var(--primary);
+            color: var(--bg-dark);
+            border: none;
+            font-weight: 600;
+        }
+
+        .action-btn.primary-btn:hover {
+            background: #7dd3fc;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .code-wrapper {
+            position: relative;
+        }
+
+        pre {
+            margin: 0;
+            padding: 1.25rem;
+            background: #07090e;
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            overflow-x: auto;
+            max-height: 250px;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        /* Mermaid AI Tutorial Overlay */
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .tutorial-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 12px;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .tutorial-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            background: var(--primary-glow);
+            padding: 0.75rem;
+            border-radius: 10px;
+        }
+
+        .tutorial-card.accent i {
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        .tutorial-card h3 {
+            font-family: var(--font-outfit);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .tutorial-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        /* Toast notification when copying */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #10B981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);
+            opacity: 0;
+            transform: translateY(1rem);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .workspace {
+                flex-direction: column;
+                height: auto;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                height: auto;
+                max-height: 250px;
+            }
+            .sandbox {
+                padding: 1.5rem;
+            }
+            .tutorial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Mermaid Rendering Styles */
+        .mermaid {
+            width: 100% !important;
+            display: flex;
+            justify-content: center;
+            background: transparent !important;
+        }
+        .mermaid svg {
+            max-width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header-container">
+        <div class="brand-section">
+            <div class="brand-logo">
+                <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <div class="brand-text">
+                <h1>Interactive Diagram Workspace &amp; Mermaid AI Hub</h1>
+                <p>Intelligent Employee Remuneration &amp; Attrition Prediction System</p>
+            </div>
+        </div>
+        <div class="guide-badge">
+            <i class="fa-solid fa-graduation-cap"></i> Guided by: <span>Prof. Chandrashekhar K</span>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <span class="sidebar-title">System Design Diagrams</span>
+            <ul class="nav-list" id="diagramsMenu">
+                <li class="nav-item active" data-id="1">
+                    <button class="nav-btn">
+                        <i class="fa-solid fa-sitemap"></i> System Architecture
+                    </button>
+                </li>
+                <li class="nav-item" data-id="2">
+                    <button class="nav-btn">
+                        <i class="fa-solid fa-route"></i> DFD Level 1 (Data Flow)
+                    </button>
+                </li>
+                <li class="nav-item" data-id="3">
+                    <button class="nav-btn">
+                        <i class="fa-solid fa-database"></i> Entity-Relationship (ERD)
+                    </button>
+                </li>
+                <li class="nav-item" data-id="4">
+                    <button class="nav-btn">
+                        <i class="fa-solid fa-users-gear"></i> UML Use Case Diagram
+                    </button>
+                </li>
+                <li class="nav-item" data-id="5">
+                    <button class="nav-btn">
+                        <i class="fa-solid fa-brain"></i> Machine Learning Pipeline
+                    </button>
+                </li>
+                <li class="nav-item" data-id="6">
+                    <button class="nav-btn">
+                        <i class="fa-solid fa-shield-halved"></i> Security Architecture
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Sandbox Display Area -->
+        <main class="sandbox">
+            <div class="glass-panel">
+                <!-- Diagram Dynamic Header -->
+                <div class="diagram-header">
+                    <div class="diagram-title-area">
+                        <h2 id="diagramTitle"><i class="fa-solid fa-sitemap"></i> System Architecture Diagram</h2>
+                        <p id="diagramDesc">Comprehensive three-tier decoupled system showing communication patterns between the HTML5/CSS3 frontend Client, PHP backend controller, MySQL relational database, and the local Python Flask Machine Learning microservice running predictive models.</p>
+                    </div>
+                    <div class="slide-mapping-badge" id="diagramSlide">
+                        <i class="fa-solid fa-display"></i> Slide 5 (Section 3.1)
+                    </div>
+                </div>
+
+                <!-- Live Rendered Box -->
+                <div class="render-container" id="renderBox">
+                    <!-- Mermaid raw code will be dynamically injected and compiled here -->
+                    <div class="mermaid" id="mermaidRenderer">
+graph TD
+    classDef client fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    classDef web fill:#0F172A,stroke:#34D399,stroke-width:2px,color:#F8FAFC
+    classDef db fill:#020617,stroke:#F59E0B,stroke-width:2px,color:#F8FAFC
+    classDef api fill:#111827,stroke:#EC4899,stroke-width:2px,color:#F8FAFC
+
+    Client["Web Browser Client<br/>HTML5 / CSS3 / JavaScript"]:::client
+    PHP["PHP Web Server<br/>Presentation + CSRF + PDO"]:::web
+    DB[("MySQL Database<br/>hr_ai_system")]:::db
+    Flask["Flask API Server<br/>Python ML Engine - Port 5000"]:::api
+    PKL[("Joblib Model Files<br/>salary / attrition / promotion / category .pkl")]:::api
+    Train["train_from_db.py<br/>ML Retraining Script"]:::api
+
+    Client <-->|"HTTP Requests / JSON / CSRF Tokens"| PHP
+    PHP <-->|"SQL Queries via PDO"| DB
+    PHP <-->|"cURL POST / JSON"| Flask
+    Flask <-->|"Load / Save Models"| PKL
+    Train -->|"Query Training Data"| DB
+    Train -->|"Save Trained Models .pkl"| PKL
+                    </div>
+                </div>
+
+                <!-- Code Section -->
+                <div class="code-section">
+                    <div class="section-tab-bar">
+                        <div class="tab-title">
+                            <i class="fa-solid fa-code"></i> Raw Mermaid AI Code Block
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="btnCopyCode" onclick="copyCurrentCode()">
+                                <i class="fa-regular fa-copy"></i> Copy Code
+                            </button>
+                            <button class="action-btn primary-btn" onclick="openMermaidLive()">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in Mermaid Live
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-wrapper">
+                        <pre><code id="codeBlock" class="language-mermaid">graph TD
+    classDef client fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    classDef web fill:#0F172A,stroke:#34D399,stroke-width:2px,color:#F8FAFC
+    classDef db fill:#020617,stroke:#F59E0B,stroke-width:2px,color:#F8FAFC
+    classDef api fill:#111827,stroke:#EC4899,stroke-width:2px,color:#F8FAFC
+
+    Client["Web Browser Client<br/>HTML5 / CSS3 / JavaScript"]:::client
+    PHP["PHP Web Server<br/>Presentation + CSRF + PDO"]:::web
+    DB[("MySQL Database<br/>hr_ai_system")]:::db
+    Flask["Flask API Server<br/>Python ML Engine - Port 5000"]:::api
+    PKL[("Joblib Model Files<br/>salary / attrition / promotion / category .pkl")]:::api
+    Train["train_from_db.py<br/>ML Retraining Script"]:::api
+
+    Client <-->|"HTTP Requests / JSON / CSRF Tokens"| PHP
+    PHP <-->|"SQL Queries via PDO"| DB
+    PHP <-->|"cURL POST / JSON"| Flask
+    Flask <-->|"Load / Save Models"| PKL
+    Train -->|"Query Training Data"| DB
+    Train -->|"Save Trained Models .pkl"| PKL</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mermaid AI Integration Help -->
+            <div class="tutorial-grid">
+                <div class="tutorial-card">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <div>
+                        <h3>How to use these with Mermaid AI</h3>
+                        <p>Click the <strong>Copy Code</strong> button above to capture the exact syntax, then paste it into any Mermaid AI tool (like <a href="https://mermaid.live" target="_blank" style="color:var(--primary); text-decoration:none; font-weight:600;">mermaid.live</a> or plugins) to generate high-resolution SVG or PNG models for your PPT.</p>
+                    </div>
+                </div>
+                <div class="tutorial-card accent">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div>
+                        <h3>Pixel Perfect College Report</h3>
+                        <p>Mermaid ensures clean rendering with zero layout pixelation. These custom style class tags (cyan, green, yellow, pink) have been engineered to match standard university report templates and design styles.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Copy Success Toast Notification -->
+    <div class="toast" id="copyToast">
+        <i class="fa-solid fa-circle-check"></i> Code successfully copied to clipboard!
+    </div>
+
+    <!-- Mermaid ESM Integration -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'dark',
+            securityLevel: 'loose',
+            themeVariables: {
+                background: '#07090e',
+                primaryColor: '#1e293b',
+                primaryTextColor: '#f8fafc',
+                primaryBorderColor: '#38bdf8',
+                lineColor: '#64748b',
+                secondaryColor: '#0f172a',
+                tertiaryColor: '#020617'
+            }
+        });
+        
+        // Initial render
+        window.onload = () => {
+            mermaid.run({
+                nodes: document.querySelectorAll('.mermaid'),
+            });
+        }
+        
+        // Global variables for diagrams content catalog
+        const diagrams = {
+            1: {
+                title: "System Architecture Diagram",
+                icon: "fa-sitemap",
+                slide: "Slide 5 (Section 3.1)",
+                desc: "Comprehensive three-tier decoupled system showing communication patterns between the HTML5/CSS3 frontend Client, PHP backend controller, MySQL relational database, and the local Python Flask Machine Learning microservice running predictive models.",
+                code: `graph TD
+    classDef client fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    classDef web fill:#0F172A,stroke:#34D399,stroke-width:2px,color:#F8FAFC
+    classDef db fill:#020617,stroke:#F59E0B,stroke-width:2px,color:#F8FAFC
+    classDef api fill:#111827,stroke:#EC4899,stroke-width:2px,color:#F8FAFC
+
+    Client["Web Browser Client<br/>HTML5 / CSS3 / JavaScript"]:::client
+    PHP["PHP Web Server<br/>Presentation + CSRF + PDO"]:::web
+    DB[("MySQL Database<br/>hr_ai_system")]:::db
+    Flask["Flask API Server<br/>Python ML Engine - Port 5000"]:::api
+    PKL[("Joblib Model Files<br/>salary / attrition / promotion / category .pkl")]:::api
+    Train["train_from_db.py<br/>ML Retraining Script"]:::api
+
+    Client <-->|"HTTP Requests / JSON / CSRF Tokens"| PHP
+    PHP <-->|"SQL Queries via PDO"| DB
+    PHP <-->|"cURL POST / JSON"| Flask
+    Flask <-->|"Load / Save Models"| PKL
+    Train -->|"Query Training Data"| DB
+    Train -->|"Save Trained Models .pkl"| PKL`
+            },
+            2: {
+                title: "Data Flow Diagram (DFD Level 1)",
+                icon: "fa-route",
+                slide: "Slide 5 (Section 3.2)",
+                desc: "Demonstrates transaction pipelines mapping data flows between system roles (HR Admin, Employees), processing endpoints (Authentication, Attendance Logging, Payroll, ML Training, AI Prediction), and active physical storage schemas.",
+                code: `flowchart TD
+    classDef external fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    classDef process fill:#0F172A,stroke:#A855F7,stroke-width:2px,color:#F8FAFC
+    classDef datastore fill:#020617,stroke:#10B981,stroke-width:2px,color:#F8FAFC
+
+    HR["HR Administrator"]:::external
+    Emp["Employee Staff"]:::external
+
+    P1["1.0 Authenticate and Manage Profiles"]:::process
+    P2["2.0 Record Attendance and Performance"]:::process
+    P3["3.0 Generate Payroll and Payslips"]:::process
+    P4["4.0 Train ML Models and Log Accuracy"]:::process
+    P5["5.0 Predict Remuneration and Attrition"]:::process
+
+    D1[("D1: employees")]:::datastore
+    D2[("D2: attendance / performance")]:::datastore
+    D3[("D3: salary")]:::datastore
+    D4[("D4: training_data_log")]:::datastore
+    D5[("D5: Joblib PKL Models")]:::datastore
+
+    HR -->|"Register / Import CSV"| P1
+    Emp -->|"Sign In Credentials"| P1
+    P1 -->|"Store Bcrypt Passwords"| D1
+    P1 <-->|"Verify Roles"| D1
+
+    HR -->|"Log Attendance / Evaluate"| P2
+    Emp -->|"Daily Check-In / Out"| P2
+    P2 -->|"Store Logs and Scores"| D2
+
+    HR -->|"Configure Salary"| P3
+    P3 -->|"Write Monthly Payroll"| D3
+    Emp -->|"Request Payslip"| P3
+    D3 -->|"Retrieve Salary"| P3
+
+    HR -->|"Trigger Retraining"| P4
+    D1 -->|"Employee Data"| P4
+    D2 -->|"Performance Data"| P4
+    D3 -->|"Salary Data"| P4
+    P4 -->|"Export .pkl Models"| D5
+    P4 -->|"Log Accuracy Metrics"| D4
+
+    HR -->|"Enter Parameters"| P5
+    Emp -->|"View AI Insights"| P5
+    D1 -->|"Fetch Baseline"| P5
+    D5 -->|"Feed to Models"| P5
+    P5 -->|"Return JSON Predictions"| HR
+    P5 -->|"Show Insights"| Emp`
+            },
+            3: {
+                title: "Entity-Relationship Diagram (ERD)",
+                icon: "fa-database",
+                slide: "Slide 5 (Section 3.3)",
+                desc: "Relational database map of the MySQL 'hr_ai_system' schema. Documents primary keys, unique keys, foreign relations, and composite column tables mapping structured employee records to performance metrics and historical datasets.",
+                code: `erDiagram
+    employees {
+        int id PK
+        varchar employee_id UK
+        varchar first_name
+        varchar last_name
+        varchar email UK
+        varchar password
+        varchar department
+        varchar job_role
+        date date_joined
+        varchar status
+        int age
+        decimal years_at_company
+        int job_satisfaction
+        varchar has_left
+        date left_date
+        varchar profile_picture
+    }
+    users {
+        int id PK
+        varchar username UK
+        varchar password
+        enum role
+    }
+    salary {
+        int id PK
+        int employee_id FK
+        decimal base_salary
+        decimal bonus
+        decimal deductions
+        decimal net_salary
+        varchar month
+        int year
+    }
+    performance {
+        int id PK
+        int employee_id FK
+        decimal productivity_score
+        decimal manager_rating
+        int projects_completed
+        date evaluation_date
+        int hours_worked_per_week
+    }
+    attendance_daily {
+        int id PK
+        int employee_id FK
+        date date
+        enum status
+        timestamp signed_in_at
+    }
+    attendance {
+        int id PK
+        int employee_id FK
+        varchar month
+        int year
+        int total_days
+        int days_present
+    }
+    training_data_log {
+        int id PK
+        int total_records
+        int records_used
+        varchar data_version
+        text notes
+        timestamp training_date
+    }
+    announcements {
+        int id PK
+        varchar title
+        text content
+        enum priority
+        timestamp created_at
+        varchar author
+    }
+
+    employees ||--o{ salary : "gets"
+    employees ||--o{ performance : "evaluated"
+    employees ||--o{ attendance_daily : "registers"
+    employees ||--o{ attendance : "aggregates"`
+            },
+            4: {
+                title: "UML Use Case Diagram",
+                icon: "fa-users-gear",
+                slide: "Slide 5 (Section 3.4)",
+                desc: "Outlines functional system limits and user tasks. Interlinks the primary actors (HR Admin, Employee) with specific core use cases like authentication, CSV import, AI evaluation, and self-service dashboards.",
+                code: `graph LR
+    classDef actor fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    classDef uc fill:#0F172A,stroke:#10B981,stroke-width:1px,color:#F8FAFC
+    classDef boundary fill:none,stroke:#334155,stroke-width:1px,stroke-dasharray:5 5,color:#94A3B8
+
+    Admin["HR Administrator"]:::actor
+    Employee["Employee"]:::actor
+
+    subgraph System["AI-Driven HR Prediction System"]
+        UC1("Authenticate with Session Isolation"):::uc
+        UC2("Add / Edit Employee Profiles"):::uc
+        UC3("Bulk Import Employees via CSV"):::uc
+        UC4("Track Daily Attendance"):::uc
+        UC5("Evaluate Performance"):::uc
+        UC6("Manage Salaries and Generate Payslips"):::uc
+        UC7("Run AI Salary Prediction"):::uc
+        UC8("Run AI Attrition Risk Prediction"):::uc
+        UC9("Run AI Promotion Classification"):::uc
+        UC10("Retrain ML Models from Database"):::uc
+        UC11("Publish Announcements"):::uc
+        UC12("View My AI Career Insights"):::uc
+        UC13("Update Job Satisfaction"):::uc
+        UC14("Upload Profile Picture"):::uc
+        UC15("View Payslip and Salary"):::uc
+        UC16("Forgot Password Request"):::uc
+    end
+
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+    Admin --> UC5
+    Admin --> UC6
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC9
+    Admin --> UC10
+    Admin --> UC11
+
+    Employee --> UC1
+    Employee --> UC4
+    Employee --> UC12
+    Employee --> UC13
+    Employee --> UC14
+    Employee --> UC15
+    Employee --> UC16`
+            },
+            5: {
+                title: "Machine Learning Pipeline Flow",
+                icon: "fa-brain",
+                slide: "Slide 3 / Introduction (Bonus Diagram)",
+                desc: "Tracks the full algorithmic lifecycle: extracts production MySQL tables, trains models via 'train_from_db.py', saves four isolated supervised models (Linear/Logistic Regression, Random Forest, Decision Tree), and serves insights using Flask endpoints.",
+                code: `flowchart LR
+    classDef data fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    classDef proc fill:#0F172A,stroke:#A855F7,stroke-width:2px,color:#F8FAFC
+    classDef model fill:#111827,stroke:#EC4899,stroke-width:2px,color:#F8FAFC
+    classDef output fill:#020617,stroke:#10B981,stroke-width:2px,color:#F8FAFC
+
+    DB[("MySQL Database<br/>employees + performance + salary")]:::data
+    TRAIN["train_from_db.py<br/>Query + Feature Engineering"]:::proc
+    
+    M1["Linear Regression<br/>Salary Model"]:::model
+    M2["Logistic Regression<br/>Attrition Model"]:::model
+    M3["Random Forest<br/>Promotion Model"]:::model
+    M4["Decision Tree<br/>Category Model"]:::model
+
+    PKL[("Joblib .pkl Files<br/>models/ directory")]:::output
+    LOG[("training_data_log<br/>Accuracy Metrics JSON")]:::output
+    API["Flask API<br/>Port 5000"]:::proc
+    
+    O1["Predicted Fair Salary"]:::output
+    O2["Attrition Risk %"]:::output
+    O3["Promotion Probability %"]:::output
+    O4["Talent Category"]:::output
+
+    DB --> TRAIN
+    TRAIN --> M1
+    TRAIN --> M2
+    TRAIN --> M3
+    TRAIN --> M4
+    M1 --> PKL
+    M2 --> PKL
+    M3 --> PKL
+    M4 --> PKL
+    TRAIN --> LOG
+    PKL --> API
+    API --> O1
+    API --> O2
+    API --> O3
+    API --> O4`
+            },
+            6: {
+                title: "Security Architecture Flow",
+                icon: "fa-shield-halved",
+                slide: "Slide 4 / System Analysis (Bonus Diagram)",
+                desc: "Displays security mitigation controls implemented to prevent cyber vulnerabilities: checks CSRF tokens, hashes passwords using Bcrypt, divides user context using custom session tags, binds configurations, and uses parameterized SQL PDO statements.",
+                code: `flowchart TD
+    classDef client fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    classDef security fill:#0F172A,stroke:#F59E0B,stroke-width:2px,color:#F8FAFC
+    classDef server fill:#111827,stroke:#34D399,stroke-width:2px,color:#F8FAFC
+
+    Browser["Browser Form Submission"]:::client
+    CSRF["CSRF Token Validation<br/>php/csrf.php"]:::security
+    Session["Session Isolation<br/>Admin: default | Employee: emp_sess"]:::security
+    Bcrypt["Bcrypt Password Hashing<br/>password_hash / password_verify"]:::security
+    ENV[".env File<br/>SMTP Credentials Isolated"]:::security
+    PDO["PDO Prepared Statements<br/>SQL Injection Prevention"]:::server
+    Server["PHP Application Server"]:::server
+
+    Browser -->|"POST with hidden csrf_token"| CSRF
+    CSRF -->|"Token Valid"| Session
+    CSRF -->|"Token Invalid"| Reject["Reject: Invalid Request"]
+    Session -->|"Role-Based Access"| Server
+    Server -->|"Hash Check"| Bcrypt
+    Server -->|"Parameterized Queries"| PDO
+    Server -->|"Load SMTP Config"| ENV`
+            }
+        };
+
+        // Navigation Handler
+        const menuItems = document.querySelectorAll('#diagramsMenu .nav-item');
+        const diagramTitle = document.getElementById('diagramTitle');
+        const diagramDesc = document.getElementById('diagramDesc');
+        const diagramSlide = document.getElementById('diagramSlide');
+        const renderBox = document.getElementById('renderBox');
+        const codeBlock = document.getElementById('codeBlock');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', async function() {
+                // Remove active classes
+                menuItems.forEach(i => i.classList.remove('active'));
+                
+                // Add active to current
+                this.classList.add('active');
+                
+                const id = this.getAttribute('data-id');
+                const diagram = diagrams[id];
+                
+                // Update text content
+                diagramTitle.innerHTML = `<i class="fa-solid ${diagram.icon}"></i> ${diagram.title}`;
+                diagramDesc.innerText = diagram.desc;
+                diagramSlide.innerHTML = `<i class="fa-solid fa-display"></i> ${diagram.slide}`;
+                codeBlock.innerText = diagram.code;
+                
+                // Re-inject Mermaid element for compilation
+                renderBox.innerHTML = `<div class="mermaid" id="mermaidRenderer">${diagram.code}</div>`;
+                
+                // Recompile with Mermaid
+                try {
+                    await mermaid.run({
+                        nodes: document.querySelectorAll('.mermaid'),
+                    });
+                } catch (error) {
+                    console.error("Mermaid Render Error: ", error);
+                }
+            });
+        });
+
+        // Window utilities
+        window.copyCurrentCode = function() {
+            const codeText = document.getElementById('codeBlock').innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            });
+        }
+
+        window.openMermaidLive = function() {
+            const codeText = document.getElementById('codeBlock').innerText;
+            // Compress code into Base64 or simple raw query state for mermaid.live
+            const state = {
+                code: codeText,
+                mermaid: '{"theme": "dark"}',
+                autoSync: true,
+                updateDiagram: true
+            };
+            const jsonStr = JSON.stringify(state);
+            // standard mermaid.live uses pako deflation, but simple raw query serves as a good fallback or we can redirect to mermaid.live editor base
+            window.open('https://mermaid.live', '_blank');
+        }
+    </script>
+</body>
+</html>

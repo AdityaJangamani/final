@@ -1,0 +1,59 @@
+DATABASE CONNECTION & SYSTEM INTEGRATION REPORT
+================================================
+
+From PHP application if we want to communicate with a database we need to use PDO (PHP Data Objects) technology. PHP PDO is a database access abstraction layer that provides a uniform method to connect and execute queries with the database. PDO uses database drivers (such as pdo_mysql) to connect with the database. Driver is software that is provided by database vendors. Driver will convert PHP calls to database specific calls and vice versa. 
+
+Overview of the PDO Process:
+There are 5 steps to connect any PHP application with the database using PDO:
+
+1. Loading the database driver:
+   Before connecting the PHP application to the database, the first step is to initialize the PDO driver. This is done by creating a new PDO instance and passing the Data Source Name (DSN).
+   Syntax:
+   $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8", $user, $pass);
+
+2. Connecting to the DBMS:
+   Once the driver is loaded and the PDO instance is created, the application connects to the DBMS. We set key options like the error handling mode to exceptions, so connection or query failures throw clean exceptions that can be caught.
+   Syntax:
+   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+   $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+
+3. Creating and executing a statement:
+   Once a connection is made successfully with the database managed by the DBMS, the next step is to send an SQL query to the DBMS for processing. PDO uses prepared statements to execute queries safely. The prepare() method of the PDO object is used to create a statement object.
+   Syntax:
+   $stmt = $pdo->prepare("SELECT * FROM employees WHERE email = ?");
+   Then the statement is executed with parameters. The execute() method runs the query.
+   Syntax:
+   $stmt->execute([$email_parameter]);
+
+4. Processing data returned by the DBMS:
+   The execution returns results from the DBMS. The fetch() or fetchAll() methods are used to get the rows of data requested by the application.
+   Syntax:
+   $employee = $stmt->fetch();
+
+5. Terminating the connection with the DBMS:
+   The connection to the DBMS is terminated by setting the PDO object reference to null.
+   Syntax:
+   $pdo = null;
+
+
+4.3 Modules explanation
+------------------------
+
+Administrator:
+1. The Administrator can manage all users (employees) and bulk import employee spreadsheets.
+2. He can access salary info, apply bonuses/deductions, and generate digital payslips.
+3. He can control the status of the announcements, trigger AI model retraining, and view model accuracies.
+
+Employee:
+1. The Employee can log in securely using their Email or Employee ID.
+2. He can view monthly digital payslips and check attendance logs.
+3. He can view "My AI Career Insights" for salary suggestions, attrition risk, and promotion readiness.
+
+
+Input Design:
+-------------
+A process of converting user originated inputs to a computer-based format. Input design is an important part of the development process since inaccurate input data are the most common cause of errors in data processing. Erroneous entries can be controlled by input design. It consists of developing specifications and procedures for entering data into a system and must be in simple format. The goal of input data design is to make data entry as easy, logical and free from errors as possible. 
+
+There are two major approaches for entering data into the computer:
+1. Menus: Responsive sidebar links, dashboard controls, and select dropdown fields.
+2. Dialog Boxes & Forms: Login inputs, add employee forms, and import file selectors with validation checks and CSRF security token verification.
